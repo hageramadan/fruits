@@ -252,7 +252,7 @@ export function ProductCard({
       <style jsx>{`
         .product-card {
           width: 100%;
-          height: 200px;
+          height: 270px;
           border-radius: 16px;
           border: 1px solid #E4E7E9;
           overflow: hidden;
