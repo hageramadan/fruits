@@ -4,22 +4,24 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { useTranslation } from "@/hooks/useTranslation";
 
 export default function OTPWithPhone() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { t } = useTranslation();
   const { verifyOTPWithPhone, resendOTPToPhone, isAuthenticated } = useAuth();
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [isLoading, setIsLoading] = useState(false);
   const [timeLeft, setTimeLeft] = useState(59);
   const [canResend, setCanResend] = useState(false);
   
-  //  استقبال country_code و phone منفصلين
+  // استقبال country_code و phone منفصلين
   const fullPhone = searchParams.get("phone") || "";
   const isLogin = searchParams.get("isLogin") === "true";
   const isRegister = searchParams.get("isRegister") === "true";
   
-  //  استخراج country_code و phone من الرقم الكامل
+  // استخراج country_code و phone من الرقم الكامل
   let countryCode = "+20";
   let phoneNumber = fullPhone;
   
@@ -44,10 +46,10 @@ export default function OTPWithPhone() {
   // التحقق من وجود رقم الهاتف
   useEffect(() => {
     if (!fullPhone) {
-      toast.error("رقم الهاتف مطلوب للتحقق");
+      toast.error(t("auth.phoneRequiredForOTP"));
       setTimeout(() => router.push("/auth/login"), 2000);
     }
-  }, [fullPhone, router]);
+  }, [fullPhone, router, t]);
 
   // إذا كان المستخدم مسجل دخول بالفعل
   useEffect(() => {
@@ -87,17 +89,16 @@ export default function OTPWithPhone() {
     const otpValue = otp.join("");
 
     if (otpValue.length !== 6) {
-      toast.error("يرجى إدخال رمز التحقق المكون من 6 أرقام");
+      toast.error(t("auth.otpRequired"));
       return;
     }
 
     setIsLoading(true);
 
-    //  إرسال otp, phone, country_code بشكل منفصل
     const result = await verifyOTPWithPhone(otpValue, phoneNumber, countryCode);
 
     if (result.success) {
-      toast.success("تم التحقق بنجاح! جاري توجيهك... 🎉", {
+      toast.success(t("auth.otpVerified"), {
         duration: 2000,
       });
       
@@ -106,7 +107,7 @@ export default function OTPWithPhone() {
         router.refresh();
       }, 1500);
     } else {
-      toast.error(result.message || "رمز التحقق غير صحيح");
+      toast.error(result.message || t("auth.otpInvalid"));
     }
 
     setIsLoading(false);
@@ -114,18 +115,16 @@ export default function OTPWithPhone() {
 
   const handleResendCode = async () => {
     if (!canResend) {
-      toast.error("الرجاء الانتظار قبل إعادة الإرسال");
+      toast.error(t("auth.waitBeforeResend"));
       return;
     }
     
     setIsLoading(true);
 
-    //  إعادة إرسال OTP باستخدام phone و country_code منفصلين
-    // ملاحظة: دالة resendOTPToPhone تحتاج أيضاً إلى تعديل لاستقبال country_code
     const result = await resendOTPToPhone(phoneNumber, countryCode);
 
     if (result.success) {
-      toast.success(result.message || "تم إرسال رمز جديد إلى هاتفك", {
+      toast.success(result.message || t("auth.codeResent"), {
         duration: 3000,
       });
       setCanResend(false);
@@ -135,7 +134,7 @@ export default function OTPWithPhone() {
         document.getElementById("otp-0")?.focus();
       }, 100);
     } else {
-      toast.error(result.message || "فشل إعادة إرسال الرمز", {
+      toast.error(result.message || t("auth.resendFailed"), {
         duration: 4000,
       });
     }
@@ -143,22 +142,29 @@ export default function OTPWithPhone() {
     setIsLoading(false);
   };
 
+  // تحديد النصوص حسب الحالة
+  const getTitle = () => {
+    if (isLogin) return t("auth.otpLoginVerification");
+    if (isRegister) return t("auth.otpRegisterVerification");
+    return t("auth.otpVerification");
+  };
+
+  const getMessage = () => {
+    if (isLogin) return t("auth.otpLoginMessage");
+    if (isRegister) return t("auth.otpRegisterMessage");
+    return t("auth.otpDefaultMessage");
+  };
+
   return (
     <>
-     
       <div className="min-h-screen bg-gradient-to-l from-[#bdcbf12a] to-[#feecea3b] flex items-center justify-center p-4">
         <div className="lg:max-w-md w-full bg-white rounded-2xl shadow-lg p-6 md:p-8">
           <div className="text-center mb-8">
             <h1 className="text-xl font-bold text-gray-800 mb-2">
-              {isLogin ? "التحقق من تسجيل الدخول" : isRegister ? "تفعيل الحساب" : "التحقق من الهاتف"}
+              {getTitle()}
             </h1>
             <p className="text-gray-500 text-sm">
-              {isLogin 
-                ? "أدخل الرقم المكون من 6 أرقام الذي أرسلناه إلى هاتفك لتأكيد تسجيل الدخول"
-                : isRegister
-                ? "أدخل الرقم المكون من 6 أرقام الذي أرسلناه إلى هاتفك لتفعيل حسابك"
-                : "أدخل الرقم المكون من 6 أرقام الذي أرسلناه إلى هاتفك للتحقق"
-              }
+              {getMessage()}
             </p>
             <p className="text-gray-700 font-medium mt-2 direction-ltr" dir="ltr">
               {`${countryCode} ${phoneNumber}  `}
@@ -178,7 +184,7 @@ export default function OTPWithPhone() {
                   onChange={(e) => handleOtpChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
                   disabled={isLoading}
-                  className="w-10 h-10 md:w-14 md:h-14 text-center text-xl font-bold border-2 border-gray-300  rounded-[8px]  focus:border-[#2ECC71] focus:ring-2 focus:ring-[#2ECC71]/20 outline-none transition-all disabled:opacity-50"
+                  className="w-10 h-10 md:w-14 md:h-14 text-center text-xl font-bold border-2 border-gray-300 rounded-[8px] focus:border-[#23A6F0] focus:ring-2 focus:ring-[#23A6F0]/20 outline-none transition-all disabled:opacity-50"
                   maxLength={1}
                 />
               ))}
@@ -187,9 +193,9 @@ export default function OTPWithPhone() {
             <div className="text-center mb-6">
               {!canResend ? (
                 <p className="text-gray-500 text-sm">
-                  لم تستلم الرمز؟{" "}
-                  <span className="text-[#2ECC71] font-medium">
-                    إعادة الإرسال ({timeLeft.toString().padStart(2, "0")} ثانية)
+                  {t("auth.resendWait")}{" "}
+                  <span className="text-[#23A6F0] font-medium">
+                    {t("auth.resendSeconds", { seconds: timeLeft.toString().padStart(2, "0") })}
                   </span>
                 </p>
               ) : (
@@ -197,9 +203,9 @@ export default function OTPWithPhone() {
                   type="button"
                   onClick={handleResendCode}
                   disabled={isLoading}
-                  className="text-[#2ECC71] font-medium hover:underline transition disabled:opacity-50"
+                  className="text-[#23A6F0] font-medium hover:underline transition disabled:opacity-50"
                 >
-                  لم تستلم الرمز؟ إعادة إرسال
+                  {t("auth.resendCode")}
                 </button>
               )}
             </div>
@@ -207,15 +213,15 @@ export default function OTPWithPhone() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 bg-[#2ECC71] text-white  rounded-[8px]  hover:bg-[#2ECC71] transition disabled:opacity-50 font-medium"
+              className="w-full py-3 bg-[#23A6F0] text-white rounded-[8px] hover:bg-[#23A6F0] transition disabled:opacity-50 font-medium"
             >
               {isLoading ? (
                 <>
                   <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin ml-2"></span>
-                  جاري التحقق...
+                  {t("auth.verifying")}
                 </>
               ) : (
-                "تحقق"
+                t("auth.verify")
               )}
             </button>
           </form>

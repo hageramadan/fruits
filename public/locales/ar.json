@@ -19,9 +19,8 @@
   },
   "auth": {
     "enterPhoneNumber": "أدخل رقم هاتفك",
-
     "phoneNumber": "رقم الهاتف",
-        "resetTokenNotFound": "رمز التحقق غير موجود. يرجى المحاولة مرة أخرى",
+    "resetTokenNotFound": "رمز التحقق غير موجود. يرجى المحاولة مرة أخرى",
     "emailMismatch": "البريد الإلكتروني غير متطابق. يرجى المحاولة مرة أخرى",
     "unexpectedError": "حدث خطأ غير متوقع",
     "back": "رجوع",
@@ -139,7 +138,30 @@
     "resetting": "جاري إعادة التعيين...",
     "resetSuccess": "تم إعادة تعيين كلمة المرور بنجاح! ",
     "resetFailed": "فشل إعادة تعيين كلمة المرور",
-    "verifySuccess": "تم التحقق بنجاح! "
+    "verifySuccess": "تم التحقق بنجاح! ",
+  
+    "phoneRequired": "رقم الهاتف مطلوب",
+  
+    "otpSent": "تم إرسال رمز التحقق إلى هاتفك",
+  
+    "registrationSuccess": "تم التسجيل بنجاح! يرجى تسجيل الدخول",
+    "otpVerification": "التحقق من الهاتف",
+    "otpLoginVerification": "التحقق من تسجيل الدخول",
+    "otpRegisterVerification": "تفعيل الحساب",
+    "otpLoginMessage": "أدخل الرقم المكون من 6 أرقام الذي أرسلناه إلى هاتفك لتأكيد تسجيل الدخول",
+    "otpRegisterMessage": "أدخل الرقم المكون من 6 أرقام الذي أرسلناه إلى هاتفك لتفعيل حسابك",
+    "otpDefaultMessage": "أدخل الرقم المكون من 6 أرقام الذي أرسلناه إلى هاتفك للتحقق",
+    "otpRequired": "يرجى إدخال رمز التحقق المكون من 6 أرقام",
+    "otpVerified": "تم التحقق بنجاح! جاري توجيهك... 🎉",
+    "otpInvalid": "رمز التحقق غير صحيح",
+
+    "resendWait": "لم تستلم الرمز؟",
+    "resendSeconds": "إعادة الإرسال ({seconds} ثانية)",
+    "waitBeforeResend": "الرجاء الانتظار قبل إعادة الإرسال",
+    "codeResent": "تم إرسال رمز جديد إلى هاتفك",
+  
+    "phoneRequiredForOTP": "رقم الهاتف مطلوب للتحقق"
+  
   },
 
   "ads": {
@@ -228,7 +250,7 @@
     "Kuwait": "الكويت"
   },
   "search": {
-    "sortBy":"ترتيب",
+    "sortBy": "ترتيب",
     "title": "نتائج البحث",
     "placeholder": "ابحث عن منتجات...",
     "loading": "جاري البحث...",
@@ -427,8 +449,8 @@
   },
 
   "product": {
-    "outOfStock":"نفذ المخزون",
-    "availableQuantity":"الكميه المتاحة",
+    "outOfStock": "نفذ المخزون",
+    "availableQuantity": "الكميه المتاحة",
     "noBrand": "بدون ماركة",
     "review": "تقييم",
     "color": "اللون",
@@ -518,7 +540,7 @@
     "total": "الإجمالي",
     "currency": "",
     "checkout": "إكمال الطلب",
-    "processing":"جاري المعالجه"
+    "processing": "جاري المعالجه"
   },
   "orderTracker": {
     "ordered": "تم الطلب",
@@ -664,7 +686,7 @@
     "walletTitle": "محفظة",
     "walletUnavailableTitle": "غير متاحة حالياً - سوف تتوفر قريباً",
     "card": "بطاقة ائتمان",
-    
+
     "failed": {
       "paymentDeclined": "تم رفض عملية الدفع",
       "paymentFailed": "فشلت عملية الدفع",
@@ -737,16 +759,16 @@
         "orderNotFound": "تم الدفع ولكن لم نتمكن من العثور على الطلب"
       }
     }
-},
+  },
   "orders": {
-     "rateProduct": "تقييم المنتج",
+    "rateProduct": "تقييم المنتج",
     "productRated": "تم تقييم هذا المنتج",
     "ratingSaved": "تم حفظ تقييمك للمنتج!",
     "paymentStatus": "حالة الدفع",
     "retryPayment": "محاولة الدفع مجدداً",
     "preparingPayment": "جاري تجهيز بوابة الدفع...",
     "paymentLinkError": "تعذر الحصول على رابط الدفع، يرجى المحاولة مرة أخرى",
-  "paymentPaid": "مدفوع",
+    "paymentPaid": "مدفوع",
     "paymentPending": "قيد الانتظار",
     "paymentUnpaid": "غير مدفوع",
     "title": "طلباتي",
@@ -823,7 +845,7 @@
     "cancelWarning": "لا يمكنك التراجع عن هذا الإجراء",
     "cancel": "إلغاء",
     "yesCancel": "نعم، إلغاء الطلب",
-    "shopNow":"تسوق الآن"
+    "shopNow": "تسوق الآن"
   },
   "filter": {
     "title": "فلتر",
@@ -887,7 +909,6 @@
     "successDescription": "سيتم معالجة طلبك والتواصل معك قريباً"
   },
   "returns": {
-    
     "title": "المرتجعات",
     "returnNumber": "رقم المرتجع",
     "order": "الطلب",
@@ -925,7 +946,7 @@
     "statusRefunded": "تم الاسترداد",
     "statusRejected": "مرفوض",
     "statusCancelled": "ملغي",
-        "returnRequest": "طلب إرجاع",
+    "returnRequest": "طلب إرجاع",
     "refundMethod": "طريقة استرداد المبلغ",
     "refundWallet": "المحفظة الإلكترونية",
     "refundWalletDesc": "سيتم إضافة المبلغ إلى محفظتك",
@@ -1044,7 +1065,7 @@
     "serverError": "فشل في الاتصال بالخادم"
   },
   "address": {
-      "addNewAddress": "إضافة عنوان جديد",
+    "addNewAddress": "إضافة عنوان جديد",
     "editAddress": "تعديل العنوان",
     "home": "المنزل",
     "work": "الدوام",
@@ -1096,7 +1117,7 @@
     "mockAddress": "شارع النيل، مدينة نصر، القاهرة",
     "addressAdded": "تم إضافة العنوان بنجاح",
     "addressUpdated": "تم تحديث العنوان بنجاح",
-   
+
     "errorLoadingGovernorates": "فشل في تحميل المحافظات",
     "errorLoadingCities": "فشل في تحميل المدن",
     "noSavedAddresses": "لا توجد عناوين محفوظة",
@@ -1106,23 +1127,23 @@
     "deleteConfirmation": "تأكيد الحذف",
     "deleteConfirmMessage": "هل أنت متأكد من حذف هذا العنوان؟",
     "deleteWarning": "لا يمكنك التراجع عن هذا الإجراء.",
-   
+
     "addTitle": "إضافة عنوان جديد",
     "editTitle": "تعديل العنوان",
-   
+
     "streetMinLength": "عنوان التوصيل قصير جداً (على الأقل 5 حروف)",
-  
+
     "noCities": "لا توجد مدن متاحة",
 
     "buildingLabel": "اسم المبنى",
 
     "apartmentLabel": "رقم الشقة",
- 
+
     "floorLabel": "رقم الدور",
-   
+
     "addressTypeLabel": "تصنيف العنوان",
     "selectAddressType": "الرجاء اختيار تصنيف العنوان",
-   
+
     "addSuccess": "تم إضافة العنوان بنجاح",
     "updateSuccess": "تم تحديث العنوان بنجاح",
     "saveError": "حدث خطأ في حفظ العنوان",
@@ -1131,13 +1152,12 @@
 
     "fetchGovernoratesError": "فشل في تحميل المحافظات",
     "fetchCitiesError": "فشل في تحميل المدن",
-     "savedAddresses": "العناوين المحفوظة",
+    "savedAddresses": "العناوين المحفوظة",
     "addNew": "إضافة عنوان جديد",
     "loadingAddresses": "جاري تحميل العناوين...",
     "fetchError": "فشل في تحميل العناوين",
     "deleteSuccess": "تم حذف العنوان بنجاح",
     "deleteError": "فشل في حذف العنوان"
-   
   },
   "map": {
     "mockAddress": "شارع النيل، مدينة نصر، القاهرة",
@@ -1177,7 +1197,7 @@
     "addNewAddress": "إضافة عنوان جديد"
   },
   "account": {
-       "myAccount": "حسابي",
+    "myAccount": "حسابي",
     "myOrders": "طلباتي",
     "returns": "المرتجعات",
     "savedAddresses": "العناوين المحفوظة",
@@ -1231,12 +1251,12 @@
     "noChanges": "لا توجد تغييرات لحفظها",
     "imageSizeError": "حجم الصورة يجب أن يكون أقل من 2 ميجابايت",
     "invalidImage": "الرجاء اختيار ملف صورة صالح",
-   
+
     "myReturns": "المرتجعات",
- 
+
     "logoutConfirm": "تسجيل الخروج",
     "logoutConfirmMessage": "هل أنت متأكد من تسجيل الخروج؟",
-  
+
     "user": "مستخدم",
     "loadingAccount": "جاري تحميل بيانات الحساب...",
     "loadingBalance": "جاري التحميل...",
@@ -1248,7 +1268,7 @@
     "backToHome": "العودة إلى الصفحة الرئيسية",
     "protectedSection": "هذا القسم محمي ويتطلب مصادقة"
   },
-   "reviews": {
+  "reviews": {
     "productReviews": "تقييمات المنتج",
     "reviews": "تقييم",
     "addReview": "أضف تقييمًا",

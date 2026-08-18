@@ -18,10 +18,9 @@
     "shopNow": "Shop Now"
   },
   "auth": {
-    
     "enterPhoneNumber": "Enter your phone number ",
     "phoneNumber": "Phone Number",
-     "resetTokenNotFound": "Verification code not found. Please try again",
+    "resetTokenNotFound": "Verification code not found. Please try again",
     "emailMismatch": "Email mismatch. Please try again",
     "unexpectedError": "An unexpected error occurred",
     "back": "Back",
@@ -76,7 +75,7 @@
     "registerFailed": "Error creating account",
     "creatingAccount": "Creating account...",
     "haveAccount": "Already have an account?",
-        "newPassword": "New Password",
+    "newPassword": "New Password",
     "newPasswordRequired": "New password is required",
     "newPasswordPlaceholder": "•••••••• (at least 6 characters)",
     "createNewPassword": "Create New Password",
@@ -85,7 +84,29 @@
     "resetting": "Resetting...",
     "resetSuccess": "Password reset successfully! ",
     "resetFailed": "Failed to reset password",
-    "verifySuccess": "Verification successful! "
+    "verifySuccess": "Verification successful! ",
+
+    "phoneRequired": "Phone number is required",
+
+    "otpSent": "Verification code sent to your phone",
+
+    "registrationSuccess": "Registration successful! Please login",
+    "otpVerification": "Phone Verification",
+    "otpLoginVerification": "Login Verification",
+    "otpRegisterVerification": "Account Activation",
+    "otpLoginMessage": "Enter the 6-digit code we sent to your phone to confirm login",
+    "otpRegisterMessage": "Enter the 6-digit code we sent to your phone to activate your account",
+    "otpDefaultMessage": "Enter the 6-digit code we sent to your phone for verification",
+    "otpRequired": "Please enter the 6-digit verification code",
+    "otpVerified": "Verification successful! Redirecting... 🎉",
+    "otpInvalid": "Invalid verification code",
+
+    "resendWait": "Didn't receive code?",
+    "resendSeconds": "Resend in ({seconds} seconds)",
+    "waitBeforeResend": "Please wait before resending",
+    "codeResent": "New code sent to your phone",
+
+    "phoneRequiredForOTP": "Phone number is required for verification"
   },
   "ads": {
     "limitedTime": "Limited Time",
@@ -148,7 +169,7 @@
     "success": "Your message has been sent successfully! We will get back to you soon.",
     "error": "An error occurred while sending the message. Please try again.",
     "serverError": "Server connection error. Please check your internet connection and try again.",
-      "phoneRequired": "Phone number is required",
+    "phoneRequired": "Phone number is required",
     "onlyDigits": "Phone number must contain only digits",
     "invalid": "Invalid phone number",
     "valid": "Valid number for",
@@ -161,7 +182,7 @@
       "invalidExample": "Invalid phone number (Example: {example})",
       "mustBeDigits": "Phone number must be {length} digits (Example: {example})"
     },
-     "send": "Send Message",
+    "send": "Send Message",
     "sending": "Sending..."
   },
   "countries": {
@@ -171,8 +192,8 @@
     "UAE": "UAE",
     "Kuwait": "Kuwait"
   },
-   "search": {
-    "sortBy":"Sort by",
+  "search": {
+    "sortBy": "Sort by",
     "title": "Search Results",
     "placeholder": "Search for products...",
     "loading": "Searching...",
@@ -190,8 +211,8 @@
     "sortPriceAsc": "Price: Low to High",
     "sortPriceDesc": "Price: High to Low"
   },
- 
-   "wallet": {
+
+  "wallet": {
     "title": "Wallet",
     "wallet": "Wallet",
     "currentBalance": "Current Balance",
@@ -202,8 +223,8 @@
     "fetchError": "Error fetching balance",
     "serverError": "Failed to connect to server"
   },
-   "address": {
-     "addNewAddress": "Add New Address",
+  "address": {
+    "addNewAddress": "Add New Address",
     "editAddress": "Edit Address",
     "home": "Home",
     "work": "Work",
@@ -255,7 +276,7 @@
     "mockAddress": "Nile Street, Nasr City, Cairo",
     "addressAdded": "Address added successfully",
     "addressUpdated": "Address updated successfully",
-   
+
     "errorLoadingGovernorates": "Failed to load governorates",
     "errorLoadingCities": "Failed to load cities",
     "noSavedAddresses": "No saved addresses",
@@ -265,43 +286,43 @@
     "deleteConfirmation": "Delete Confirmation",
     "deleteConfirmMessage": "Are you sure you want to delete this address?",
     "deleteWarning": "You cannot undo this action.",
-  
+
     "addTitle": "Add New Address",
     "editTitle": "Edit Address",
- 
+
     "streetMinLength": "Address is too short (at least 5 characters)",
-    
+
     "noCities": "No cities available",
-   
+
     "buildingLabel": "Building Name",
-  
+
     "apartmentLabel": "Apartment Number",
-     "floorLabel": "Floor Number",
- 
+    "floorLabel": "Floor Number",
+
     "addressTypeLabel": "Address Type",
     "selectAddressType": "Please select address type",
- 
+
     "addSuccess": "Address added successfully",
     "updateSuccess": "Address updated successfully",
     "saveError": "Error saving address",
     "deliveryFee": "Delivery Fee",
     "currency": "",
- "savedAddresses": "Saved Addresses",
+    "savedAddresses": "Saved Addresses",
     "addNew": "Add New Address",
     "loadingAddresses": "Loading addresses...",
     "fetchError": "Failed to load addresses",
     "deleteSuccess": "Address deleted successfully",
     "deleteError": "Failed to delete address",
-  
+
     "fetchGovernoratesError": "Failed to load governorates",
     "fetchCitiesError": "Failed to load cities"
   },
-    "map": {
+  "map": {
     "mockAddress": "Nile Street, Nasr City, Cairo",
     "clickToSelectLocation": "Click to select your location on the map",
     "clickInstruction": "Click on the map to accurately select your location"
   },
-   "mapComponent": {
+  "mapComponent": {
     "selectedLocation": "Selected Location",
     "fetchingAddress": "Fetching address...",
     "latitude": "Latitude",
@@ -311,10 +332,10 @@
     "loadingMap": "Loading map...",
     "clickToSelect": "Click on the map to accurately select your location"
   },
-  
+
   "product": {
-    "outOfStock":"out of stock",
-    "availableQuantity":"available Quantity",
+    "outOfStock": "out of stock",
+    "availableQuantity": "available Quantity",
     "noBrand": "No Brand",
     "review": "Review",
     "color": "Color",
@@ -340,8 +361,7 @@
     "discount": "OFF",
     "image": "Image",
     "unknownColor": "Unknown Color"
-  }
-,
+  },
   "savedAddresses": {
     "noAddresses": "No saved addresses",
     "addFirstAddress": "Add your first address now",
@@ -356,7 +376,7 @@
     "cancel": "Cancel",
     "delete": "Delete"
   },
-   "addressPage": {
+  "addressPage": {
     "title": "Saved Addresses",
     "loading": "Loading addresses...",
     "fetchError": "Failed to load addresses",
@@ -364,7 +384,7 @@
     "deleteError": "Failed to delete address",
     "addNewAddress": "Add new address"
   },
-   "otp": {
+  "otp": {
     "loginTitle": "Login Verification",
     "registerTitle": "Account Activation",
     "defaultTitle": "Phone Verification",
@@ -386,7 +406,7 @@
     "resendSuccess": "A new code has been sent to your phone",
     "resendError": "Failed to resend code"
   },
-   "wishlist": {
+  "wishlist": {
     "title": "Wishlist",
     "emptyTitle": "Your wishlist is empty",
     "emptyMessage": "You haven't added any products to your wishlist yet",
@@ -407,7 +427,7 @@
     "home": "Home",
     "myAccount": "My Account",
     "loading": "Loading...",
-     "dir": "ltr",
+    "dir": "ltr",
     "lang": "en",
     "storeName": "Our Store"
   },
@@ -528,7 +548,7 @@
     "clearFailed": "Failed to clear favorites",
     "clearError": "Error clearing favorites"
   },
-    "products": {
+  "products": {
     "home": "Home",
     "allProducts": "All Products",
     "sortBy": "Sort by:",
@@ -542,12 +562,12 @@
     "noProducts": "No products available",
     "tryChangingFilters": "Try changing filter options"
   },
-   "brandSlider": {
+  "brandSlider": {
     "all": "All",
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right"
   },
-   "orderTracker": {
+  "orderTracker": {
     "ordered": "Ordered",
     "processing": "Processing",
     "readyForPickup": "Ready for Pickup",
@@ -575,7 +595,7 @@
     "remove": "Remove",
     "removeFromFavorites": "Remove from favorites",
     "delete": "Delete",
-     "addSuccess": "Product added to cart",
+    "addSuccess": "Product added to cart",
     "addFailed": "Failed to add product",
     "addError": "Error adding product",
     "updateSuccess": "Quantity updated successfully",
@@ -591,14 +611,14 @@
     "clearFailed": "Failed to clear cart",
     "clearError": "Error clearing cart"
   },
-    "cartEmpty": {
+  "cartEmpty": {
     "title": "Shopping Cart",
     "home": "Home",
     "emptyTitle": "Your cart is empty",
     "emptyMessage": "Looks like you haven't added any products to your cart yet",
     "shopNow": "Shop Now"
   },
-    "cartPage": {
+  "cartPage": {
     "title": "Shopping Cart",
     "home": "Home",
     "products": "products",
@@ -616,7 +636,7 @@
     "total": "Total",
     "currency": "",
     "checkout": "Checkout",
-    "processing":"processing"
+    "processing": "processing"
   },
   "promoCode": {
     "enterCode": "Please enter a promo code",
@@ -751,7 +771,7 @@
     "walletTitle": "Wallet",
     "walletUnavailableTitle": "Currently unavailable - Will be available soon",
     "card": "Credit Card",
-    
+
     "failed": {
       "paymentDeclined": "Payment was declined",
       "paymentFailed": "Payment failed",
@@ -824,15 +844,15 @@
         "orderNotFound": "Payment was successful but we couldn't find the order"
       }
     }
-},
+  },
   "orders": {
-         "rateProduct": "Rate Product",
+    "rateProduct": "Rate Product",
     "productRated": "This product has been rated",
     "ratingSaved": "Your product rating has been saved!",
     "paymentPaid": "Paid",
     "paymentPending": "Pending",
     "paymentUnpaid": "Unpaid",
-   
+
     "paymentStatus": "Payment Status",
     "retryPayment": "Retry Payment",
     "preparingPayment": "Preparing payment gateway...",
@@ -859,10 +879,10 @@
     "memory": "Memory",
     "storage": "Storage",
     "color": "Color",
-      "orderDetails": "Order Details",
+    "orderDetails": "Order Details",
     "myAccount": "My Account",
     "myOrders": "My Orders",
-  
+
     "discount": "Discount",
     "currency": "",
     "orderSummary": "Order Summary",
@@ -889,16 +909,16 @@
     "return": "Return",
     "cancelOrder": "Cancel Order",
     "cancelling": "Cancelling...",
-   
+
     "unavailable": "Unavailable",
-  
+
     "orderNotFound": "Order Not Found",
     "orderNotFoundMessage": "Sorry, we couldn't find this order",
     "backToOrders": "Back to Orders",
     "refunded": "Refunded",
     "returnPending": "Return Request Pending",
     "returnRejected": "Return Rejected",
-   
+
     "loginRequired": "Please login first",
     "invalidSession": "Invalid session, please login again",
     "fetchError": "Error fetching order details",
@@ -911,7 +931,7 @@
     "cancelWarning": "You cannot undo this action",
     "cancel": "Cancel",
     "yesCancel": "Yes, Cancel Order",
-     "shopNow":"Shop Now"
+    "shopNow": "Shop Now"
   },
   "filter": {
     "title": "Filter",
@@ -941,7 +961,7 @@
     "noBrandsForCategory": "No brands for this category",
     "brandsFor": "Brands for"
   },
-   "return": {
+  "return": {
     "returnRequest": "Return Request",
     "myAccount": "My Account",
     "myOrders": "My Orders",
@@ -974,7 +994,7 @@
     "successMessage": "Order Number:",
     "successDescription": "Your request will be processed and we will contact you soon"
   },
-   "returns": {
+  "returns": {
     "returnRequest": "Return Request",
     "refundMethod": "Refund Method",
     "refundWallet": "Digital Wallet",
@@ -1078,8 +1098,8 @@
     "statusRejected": "Rejected",
     "statusCancelled": "Cancelled"
   },
-   "account": {
-       "myAccount": "My Account",
+  "account": {
+    "myAccount": "My Account",
     "myOrders": "My Orders",
     "returns": "Returns",
     "savedAddresses": "Saved Addresses",
@@ -1133,12 +1153,12 @@
     "noChanges": "No changes to save",
     "imageSizeError": "Image size must be less than 2MB",
     "invalidImage": "Please select a valid image file",
-   
+
     "myReturns": "My Returns",
-  
+
     "logoutConfirm": "Logout",
     "logoutConfirmMessage": "Are you sure you want to logout?",
-    
+
     "user": "User",
     "loadingAccount": "Loading account data...",
     "loadingBalance": "Loading...",
