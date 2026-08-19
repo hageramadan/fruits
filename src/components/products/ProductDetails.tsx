@@ -702,7 +702,7 @@ const getMaxQuantity = (): number => {
                 />
 
                 {discountPercentage > 0 && (
-                  <span className="absolute top-2 right-2 bg-[#2ECC71] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full z-10">
+                  <span className="absolute top-2 right-2 bg-secondary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full z-10">
                     {discountPercentage}% {t("product.discount")}
                   </span>
                 )}
@@ -741,7 +741,7 @@ const getMaxQuantity = (): number => {
                   className={`
                     relative aspect-[4/3] max-h-[80px] bg-gray-100 rounded-[8px] overflow-hidden
                     border-2 transition-all duration-200
-                    ${selectedImage === index ? "border-[#2ECC71]" : "border-transparent hover:border-gray-300"}
+                    ${selectedImage === index ? "border-[var(--secondary-color)]" : "border-transparent hover:border-gray-300"}
                   `}
                 >
                   <Image
@@ -762,7 +762,7 @@ const getMaxQuantity = (): number => {
             <div className="text-center text-sm text-gray-500 py-2">
               <button
                 onClick={hideVideoPlayer}
-                className="text-[#2ECC71] hover:underline font-medium"
+                className="text-secondary hover:underline font-medium"
               >
                 {t("product.backToImages")}
               </button>
@@ -784,7 +784,7 @@ const getMaxQuantity = (): number => {
             </div>
 
             <div className="flex flex-col items-end">
-              <span className="text-lg lg:text-xl font-bold text-[#2ECC71] flex items-center gap-0.5">
+              <span className="text-lg lg:text-xl font-bold text-secondary flex items-center gap-0.5">
                 {currentPrice.toLocaleString()}
                 <span className="text-sm">{getCurrencySymbol()}</span>
               </span>
@@ -959,7 +959,7 @@ const getMaxQuantity = (): number => {
                 (product.has_variants && !selectedVariant)
               }
               className={`flex-1 text-sm text-white px-4 py-2 rounded-[8px] font-bold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300
-                ${isAvailable ? 'bg-[#2ECC71] hover:bg-[#2ECC71]' : 'bg-gray-400 cursor-not-allowed'}
+                ${isAvailable ? 'bg-secondary hover:bg-main-dark' : 'bg-gray-400 cursor-not-allowed'}
               `}
             >
               {isAddingToCart ? (
@@ -977,17 +977,17 @@ const getMaxQuantity = (): number => {
                 onClick={handleToggleFavorite}
                 disabled={isMutating}
                 className={`
-                  flex-1 py-2 rounded-[8px] text-[#2ECC71] font-bold transition-all duration-300 flex items-center justify-center gap-2 text-xs
+                  flex-1 py-2 rounded-[8px] text-secondary font-bold transition-all duration-300 flex items-center justify-center gap-2 text-xs
                   ${
                     isProductFavorite
                       ? "bg-red-50 text-red-600 border border-red-200 hover:bg-red-100"
-                      : "border border-[#2ECC71] hover:bg-[#ff89e13f]"
+                      : "border border-[var(--secondary-color)] hover:bg-secondary-color-light "
                   }
                   disabled:opacity-50 disabled:cursor-not-allowed
                 `}
               >
                 <Heart
-                  className={`h-3.5 w-3.5 ${isProductFavorite?'text-[#ef4444]':'text-[#2ECC71]'}`}
+                  className={`h-3.5 w-3.5 ${isProductFavorite?'text-[#ef4444]':'text-secondary'}`}
                   fill={isProductFavorite ? "#ef4444" : "none"}
                 />
                 {isProductFavorite ? t("product.inFavorites") : t("product.addToFavorites")}
@@ -1005,7 +1005,7 @@ const getMaxQuantity = (): number => {
                 className="flex justify-between items-center w-full py-1.5 text-right"
               >
                 <span className="font-semibold text-gray-800 flex items-center gap-1.5 text-sm">
-                  <Info className="w-3.5 h-3.5 text-[#2ECC71]" />
+                  <Info className="w-3.5 h-3.5 text-secondary" />
                   {t("product.productInfo")}
                 </span>
                 <span className="text-lg">

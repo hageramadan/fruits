@@ -19,7 +19,7 @@ export default function DeliveryMethodForm({
         <label
           className={`flex items-center gap-3 p-4 border rounded-[8px] cursor-pointer transition ${
             deliveryMethod === "pickup"
-              ? "border-[#2ECC71] bg-green-50"
+              ? "border-[var(--secondary-color)] bg-main-light"
               : "border-gray-200 hover:border-gray-300"
           }`}
         >
@@ -27,7 +27,7 @@ export default function DeliveryMethodForm({
             type="radio"
             checked={deliveryMethod === "pickup"}
             onChange={() => onDeliveryMethodChange("pickup")}
-            className="w-4 h-4 text-[#2ECC71] focus:ring-[#2ECC71]"
+            className="w-4 h-4 text-secondary focus:ring-[var(--secondary-color)]"
           />
           <MapPin className="w-5 h-5 text-gray-600" />
           <div>
@@ -38,7 +38,7 @@ export default function DeliveryMethodForm({
         <label
           className={`flex items-center gap-3 p-4 border rounded-[8px] cursor-pointer transition ${
             deliveryMethod === "delivery"
-              ? "border-[#2ECC71] bg-green-50"
+              ? "border-[var(--secondary-color)] bg-main-light"
               : "border-gray-200 hover:border-gray-300"
           }`}
         >
@@ -46,7 +46,7 @@ export default function DeliveryMethodForm({
             type="radio"
             checked={deliveryMethod === "delivery"}
             onChange={() => onDeliveryMethodChange("delivery")}
-            className="w-4 h-4 text-[#2ECC71] focus:ring-[#2ECC71]"
+            className="w-4 h-4 text-secondary focus:ring-[var(--secondary-color)]"
           />
           <Truck className="w-5 h-5 text-gray-600" />
           <div>

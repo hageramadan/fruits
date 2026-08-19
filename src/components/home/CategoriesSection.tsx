@@ -130,7 +130,7 @@ export function CategoriesSection({ onLoad }: CategoriesSectionProps) {
         {categories.length > 6 && (
           <button
             onClick={() => scroll('right')}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-[#2ECC71] rounded-full shadow-lg p-2 md:p-3 hover:bg-[#1A834B]  transition-all duration-300 hidden xl:block"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-secondary rounded-full shadow-lg p-2 md:p-3 hover:bg-[var(--main-color)]  transition-all duration-300 hidden xl:block"
             style={{ 
               boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
               transform: 'translateX(50%) translateY(-50%)'
@@ -145,7 +145,7 @@ export function CategoriesSection({ onLoad }: CategoriesSectionProps) {
         {categories.length > 6 && (
           <button
             onClick={() => scroll('left')}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-[#2ECC71] rounded-full shadow-lg p-2 md:p-3 hover:bg-[#1A834B] transition-all duration-300 hidden xl:block"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-secondary rounded-full shadow-lg p-2 md:p-3 hover:bg-[var(--main-color)] transition-all duration-300 hidden xl:block"
             style={{ 
               boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
               transform: 'translateX(-50%) translateY(-50%)'
@@ -181,7 +181,7 @@ export function CategoriesSection({ onLoad }: CategoriesSectionProps) {
                 className="flex-shrink-0 flex items-stretch transition-all duration-300 hover:-translate-y-2" 
               >
                 <Link  href={`/products?categories=[${category.id}]`} className="block w-full">
-                  <div className="relative w-[75px] md:w-[150px] h-[80px] md:h-[150px] overflow-hidden rounded-full bg-[#f8f8f88f] border-2 border-[#E4E7E9] hover:shadow-xl transition-all duration-300">
+                  <div className="relative w-[75px] md:w-[150px] h-[80px] md:h-[150px] overflow-hidden rounded-full bg-[#f8f8f88f] border-2 border-gray-200 hover:shadow-xl transition-all duration-300">
                     <Image
                       src={getFullImageUrl(category.image)}
                       alt={category.name}

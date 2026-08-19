@@ -337,7 +337,7 @@ export function BestDiscounts({ onLoad }: BestDiscountsProps) {
             <div className="flex flex-col items-center gap-4">
               <div className="relative">
                 <div className="w-12 h-12 border-4 border-gray-200 rounded-full"></div>
-                <div className="absolute top-0 left-0 w-12 h-12 border-4 border-[#2ECC71] border-t-transparent rounded-full animate-spin"></div>
+                <div className="absolute top-0 left-0 w-12 h-12 border-4 border-[var(--secondary-color)] border-t-transparent rounded-full animate-spin"></div>
               </div>
             </div>
           </div>
@@ -354,7 +354,7 @@ export function BestDiscounts({ onLoad }: BestDiscountsProps) {
             <div className="flex flex-col items-center gap-4">
               <div className="relative">
                 <div className="w-12 h-12 border-4 border-gray-200 rounded-full"></div>
-                <div className="absolute top-0 left-0 w-12 h-12 border-4 border-[#2ECC71] border-t-transparent rounded-full animate-spin"></div>
+                <div className="absolute top-0 left-0 w-12 h-12 border-4 border-[var(--secondary-color)] border-t-transparent rounded-full animate-spin"></div>
               </div>
             </div>
           </div>
@@ -396,7 +396,7 @@ export function BestDiscounts({ onLoad }: BestDiscountsProps) {
           </div>
           <Link
             href="/products"
-            className="text-[#2ECC71] text-xs lg:text-sm font-bold hover:underline transition-all duration-300"
+            className="text-secondary text-xs lg:text-sm font-bold hover:underline transition-all duration-300"
           >
             {t.viewMore}
           </Link>
@@ -406,7 +406,7 @@ export function BestDiscounts({ onLoad }: BestDiscountsProps) {
         {isLoadingMore && (
           <div className="flex justify-center py-4 mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 border-2 border-gray-300 border-t-[#2ECC71] rounded-full animate-spin"></div>
+              <div className="w-6 h-6 border-2 border-gray-300 border-t-[var(--secondary-color)] rounded-full animate-spin"></div>
               <span className="text-gray-500 text-sm">{t.loadingMore}</span>
             </div>
           </div>
@@ -454,8 +454,8 @@ export function BestDiscounts({ onLoad }: BestDiscountsProps) {
               className="px-6 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105"
               style={{
                 backgroundColor: "transparent",
-                color: "#2ECC71",
-                border: "2px solid #2ECC71",
+                color: "var(--secondary-color)",
+                border: "2px solid var(--secondary-color)",
                 borderRadius: "8px",
               }}
             >

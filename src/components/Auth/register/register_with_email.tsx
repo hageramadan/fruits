@@ -228,7 +228,7 @@ export default function RegisterWithEmail() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 bg-[#2ECC71] text-white rounded-[8px] hover:bg-[#2ECC71] transition disabled:opacity-50"
+              className="w-full py-3 bg-secondary text-white rounded-[8px] hover:bg-secondary transition disabled:opacity-50"
             >
               {isLoading ? t("auth.creatingAccount") : t("auth.createAccount")}
             </button>
@@ -239,7 +239,7 @@ export default function RegisterWithEmail() {
                 <button
                   type="button"
                   onClick={() => router.push("/auth/login")}
-                  className="text-[#2ECC71] font-medium hover:underline"
+                  className="text-secondary font-medium hover:underline"
                 >
                   {t("auth.login")}
                 </button>

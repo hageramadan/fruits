@@ -309,7 +309,7 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
     return (
       <div className="min-h-screen bg-gradient-to-l from-[#bdcbf12a] to-[#feecea3b] page-with-padding">
         <div className="container mx-auto px-4 py-8 text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2ECC71] mx-auto"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--secondary-color)] mx-auto"></div>
           <p className="text-gray-500 mt-4">{t('returns.loadingOrder')}</p>
         </div>
       </div>
@@ -327,7 +327,7 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
           <p className="text-gray-500 mb-4">{t('orders.orderNotFoundDesc')}</p>
           <Link
             href="/account/orders"
-            className="inline-block bg-[#2ECC71] hover:bg-[#2ECC71] text-white px-6 py-2 rounded-lg"
+            className="inline-block bg-secondary hover:bg-secondary text-white px-6 py-2 rounded-lg"
           >
             {t('orders.backToOrders')}
           </Link>
@@ -341,11 +341,11 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
       <div className="container mx-auto mb-3 px-4 md:px-8">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm text-gray-500 mb-4">
-          <Link href="/account" className="hover:text-[#2ECC71] transition">{t('account.myAccount')}</Link>
+          <Link href="/account" className="hover:text-secondary transition">{t('account.myAccount')}</Link>
           <ChevronRight className="w-4 h-4" />
-          <Link href="/account/orders" className="hover:text-[#2ECC71] transition">{t('orders.title')}</Link>
+          <Link href="/account/orders" className="hover:text-secondary transition">{t('orders.title')}</Link>
           <ChevronRight className="w-4 h-4" />
-          <span className="text-[#2ECC71] font-medium">{t('returns.returnRequest')}</span>
+          <span className="text-secondary font-medium">{t('returns.returnRequest')}</span>
         </div>
 
         <div>
@@ -361,7 +361,7 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
                 <div className="flex items-center gap-1">
                   <p>{order.order_number}</p>
                   <IoCopyOutline 
-                    className="cursor-pointer hover:text-[#2ECC71] transition"
+                    className="cursor-pointer hover:text-secondary transition"
                     onClick={copyOrderNumber}
                   />
                 </div>
@@ -461,7 +461,7 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder={t('checkout.notesPlaceholder')}
-              className="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-[#2ECC71] resize-none"
+              className="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-[var(--secondary-color)] resize-none"
               rows={3}
             />
           </div>
@@ -477,7 +477,7 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
                   key={method.id}
                   className={`flex items-start gap-4 p-4 border-2 rounded-xl cursor-pointer transition ${
                     refundMethod === method.id
-                      ? "border-[#2ECC71] bg-red-50"
+                      ? "border-[var(--secondary-color)] bg-red-50"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -487,7 +487,7 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
                     value={method.id}
                     checked={refundMethod === method.id}
                     onChange={(e) => setRefundMethod(e.target.value)}
-                    className="mt-1 w-4 h-4 text-[#2ECC71] focus:ring-[#2ECC71]"
+                    className="mt-1 w-4 h-4 text-secondary focus:ring-[var(--secondary-color)]"
                   />
                   <div className="flex-1">
                     <p className="font-bold text-gray-800">{method.name}</p>
@@ -505,7 +505,7 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
             className={`w-full py-3 rounded-xl font-medium transition mt-4 ${
               isSubmitting || !refundMethod
                 ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                : "bg-[#2ECC71] text-white hover:bg-[#2ECC71]"
+                : "bg-secondary text-white hover:bg-secondary"
             }`}
           >
             {isSubmitting ? (
@@ -531,13 +531,13 @@ const currencySymbol = currencyLoading ? '...' : (currency || 'EGP');
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">{t('returns.returnSubmitted')}</h3>
             <p className="text-gray-500 mb-6">
-              {t('returns.orderNumberLabel')}: <span className="font-bold text-[#2ECC71]">{order.order_number}</span>
+              {t('returns.orderNumberLabel')}: <span className="font-bold text-secondary">{order.order_number}</span>
               <br />
               {t('returns.returnProcessing')}
             </p>
             <button
               onClick={handleCloseSuccess}
-              className="w-full bg-[#2ECC71] text-white py-3 rounded-xl font-medium hover:bg-[#2ECC71] transition"
+              className="w-full bg-secondary text-white py-3 rounded-xl font-medium hover:bg-secondary transition"
             >
               {t('orders.backToOrders')}
             </button>

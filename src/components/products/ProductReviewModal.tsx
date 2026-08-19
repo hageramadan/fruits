@@ -169,7 +169,7 @@ export function ProductReviewModal({
 
         <p className="text-sm text-gray-600 mb-4 line-clamp-2">
           {text.productLabel}{' '}
-          <span className="font-bold text-[#2ECC71]">{productName}</span>
+          <span className="font-bold text-secondary">{productName}</span>
         </p>
 
         {/* ✅ تقييم النجوم مع تأثير التلوين باللون الأصفر */}
@@ -206,7 +206,7 @@ export function ProductReviewModal({
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           placeholder={text.placeholder}
-          className="w-full p-3 border border-gray-200 rounded-[8px] focus:outline-none focus:border-[#2ECC71] focus:ring-2 focus:ring-[#2ECC71]/20 resize-none bg-gray-50 min-h-[100px] transition"
+          className="w-full p-3 border border-gray-200 rounded-[8px] focus:outline-none focus:border-[var(--secondary-color)] focus:ring-2 focus:ring-[var(--secondary-color)]/20 resize-none bg-gray-50 min-h-[100px] transition"
           dir={language === 'en' ? 'ltr' : 'rtl'}
         />
 
@@ -220,7 +220,7 @@ export function ProductReviewModal({
           <button
             onClick={handleSubmit}
             disabled={loading || rating === 0}
-            className="flex-1 py-2.5 rounded-[8px] bg-[#2ECC71] text-white font-medium hover:bg-[#a880a6] transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="flex-1 py-2.5 rounded-[8px] bg-secondary text-white font-medium hover:bg-[#a880a6] transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {loading ? (
               <>

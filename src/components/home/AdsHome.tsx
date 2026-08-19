@@ -161,7 +161,7 @@ export function AdsHome({ onLoad }: AdsHomeProps) {
     return (
       <section className="bg-[#FDF2F8] py-12">
         <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2ECC71]"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--secondary-color)]"></div>
         </div>
       </section>
     );

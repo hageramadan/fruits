@@ -191,7 +191,7 @@ export default function LoginWithPhone() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className={`w-full flex justify-center items-center gap-2 px-4 py-3 bg-[#2ECC71] text-white rounded-[8px] hover:bg-[#2ECC71] transition font-medium ${
+                  className={`w-full flex justify-center items-center gap-2 px-4 py-3 bg-secondary text-white rounded-[8px] hover:bg-secondary transition font-medium ${
                     isLoading ? "opacity-70 cursor-not-allowed" : ""
                   }`}
                 >
@@ -212,7 +212,7 @@ export default function LoginWithPhone() {
                     <button
                       type="button"
                       onClick={() => router.push("/auth/register/phone")}
-                      className="text-[#2ECC71] font-medium hover:underline"
+                      className="text-secondary font-medium hover:underline"
                     >
                       {t("auth.register")}
                     </button>

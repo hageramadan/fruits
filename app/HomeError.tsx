@@ -16,7 +16,7 @@ export default function HomeError({ error }: HomeErrorProps) {
         <p className="text-red-600 text-xl">{error}</p>
         <button
           onClick={() => router.refresh()}
-          className="mt-4 px-6 py-2 bg-[#1A834B] text-white rounded-lg  hover:bg-[#2ECC71] transition"
+          className="mt-4 px-6 py-2 bg-[var(--main-color)] text-white rounded-lg  hover:bg-main-dark transition"
         >
           إعادة المحاولة
         </button>

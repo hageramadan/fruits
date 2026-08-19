@@ -475,7 +475,7 @@ export function Hero({ onLoad }: HeroProps) {
         <div className="flex items-center justify-center h-full min-h-[50vh]">
           <div className="relative">
             <div className="w-12 h-12 border-4 border-gray-200 rounded-full"></div>
-            <div className="absolute top-0 left-0 w-12 h-12 border-4 border-[#1A834B] border-t-transparent rounded-full animate-spin"></div>
+            <div className="absolute top-0 left-0 w-12 h-12 border-4 border-[var(--main-color)] border-t-transparent rounded-full animate-spin"></div>
           </div>
         </div>
       </section>
@@ -526,7 +526,7 @@ export function Hero({ onLoad }: HeroProps) {
               asChild
               className="text-white text-[14px] sm:text-[16px] font-bold rounded-xl hover:scale-105 transition-transform duration-300"
               style={{
-                backgroundColor: "#1A834B",
+                backgroundColor: "var(--main-color)",
                 width: "150px",
                 height: "45px",
               }}
