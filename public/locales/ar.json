@@ -810,6 +810,7 @@
     "fullName": "الاسم الكامل",
     "phoneNumber": "رقم الهاتف",
     "deliveryMethod": "طريقة الاستلام",
+    "phone": "رقم الهاتف",
     "pickup": "استلام من الفرع",
     "delivery": "توصيل",
     "paymentMethod": "طريقة الدفع",

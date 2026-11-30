@@ -23,7 +23,7 @@ import PaymentMethodForm from "@/components/checkout/PaymentMethodForm";
 import NotesForm from "@/components/checkout/NotesForm";
 import OrderSummary from "@/components/checkout/OrderSummary";
 import PhoneInput from "@/components/contact/PhoneInput";
-import { getHeaders } from "@/services/api";
+import { getHeaders, getGuestToken, getToken } from "@/services/api";
 
 const API_URL = "https://fakeha.admin.t-carts.com/api";
 
@@ -246,6 +246,7 @@ const transformCartItems = (cart: any, t: any): CartItem[] => {
 
 // نوع بيانات الطلب الناجح
 interface CompletedOrderResult {
+  id: number;
   orderNumber: string | number;
   itemsCount: number;
   total: number;
@@ -813,10 +814,16 @@ export default function CheckoutClient() {
         }
 
         const completedOrder: CompletedOrderResult = {
+          id: response.data.order.id,
           orderNumber: orderNumber || 'N/A',
           itemsCount: cartItems.length,
           total: response.data.order.total_amount,
         };
+
+        const guestToken = getGuestToken();
+        if (!getToken() && guestToken) {
+          sessionStorage.setItem(`guest_order_token:${completedOrder.id}`, guestToken);
+        }
 
         setOrderResult(completedOrder);
         setIsOrderCompleted(true);
@@ -843,8 +850,8 @@ export default function CheckoutClient() {
 
   const handleGoToOrders = useCallback(() => {
     setShowSuccessPopup(false);
-    router.push("/account/orders");
-  }, [router]);
+    router.push(isGuest && orderResult ? `/account/orders/${orderResult.id}` : "/account/orders");
+  }, [router, isGuest, orderResult]);
 
   const handleGoToHome = useCallback(() => {
     setShowSuccessPopup(false);
@@ -1370,21 +1377,19 @@ function SuccessPopup({
          
         </div>
 
-        <div className={`grid ${isGuest ? 'grid-cols-1' : 'grid-cols-2'} gap-2 md:gap-5 mx-auto px-4 md:px-5 mb-5`}>
+        <div className="grid grid-cols-2 gap-2 md:gap-5 mx-auto px-4 md:px-5 mb-5">
           <button
             onClick={onGoToHome}
             className="w-full bg-black text-white py-2 md:py-3 rounded-xl font-medium hover:bg-gray-800 transition"
           >
             {t('checkout.backToHome')}
           </button>
-          {!isGuest && (
-            <button
-              onClick={onGoToOrders}
-              className="w-full bg-[var(--main-color)] text-white py-2 rounded-xl font-medium hover:bg-main-dark transition"
-            >
-              {t('checkout.myOrders')}
-            </button>
-          )}
+          <button
+            onClick={onGoToOrders}
+            className="w-full bg-[var(--main-color)] text-white py-2 rounded-xl font-medium hover:bg-main-dark transition"
+          >
+            {t(isGuest ? 'orders.viewDetails' : 'checkout.myOrders')}
+          </button>
         </div>
       </div>
     </div>

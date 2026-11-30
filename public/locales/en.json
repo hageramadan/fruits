@@ -896,6 +896,7 @@
     "fullName": "Full Name",
     "phoneNumber": "Phone Number",
     "deliveryMethod": "Delivery Method",
+    "phone": "Phone Number",
     "pickup": "Pickup from store",
     "delivery": "Delivery",
     "paymentMethod": "Payment Method",

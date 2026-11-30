@@ -22,7 +22,7 @@ import OrderTracker, { type OrderStatus } from "@/components/OrderTracker";
 import { IoCopyOutline } from "react-icons/io5";
 import { FaLocationDot } from "react-icons/fa6";
 import toast from "react-hot-toast";
-import { getHeaders } from "@/services/api";
+import { getHeaders, getGuestToken } from "@/services/api";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useCurrency } from "@/hooks/useCurrency";
 import { ProductReviewModal } from "@/components/products/ProductReviewModal";
@@ -92,6 +92,10 @@ interface AdditionalData {
   name?: string;
   phone?: string;
   email?: string;
+  street?: string;
+  building?: string;
+  floor?: string;
+  apartment?: string;
 }
 
 interface OrderDetails {
@@ -137,12 +141,17 @@ const fetchOrderDetails = async (
   locale: string = "ar-EG",
 ): Promise<OrderDetails | null> => {
   try {
+    const headers = new Headers(getHeaders());
+    if (!getToken()) {
+      const guestToken = sessionStorage.getItem(`guest_order_token:${orderId}`) || getGuestToken();
+      if (guestToken) headers.set("X-Guest-Token", guestToken);
+    }
     const response = await fetch(`${API_URL}/orders/${orderId}`, {
       method: "GET",
-      headers: getHeaders(),
+      headers,
     });
 
-    if (response.status === 401) {
+    if (response.status === 401 && getToken()) {
       if (typeof window !== "undefined") {
         localStorage.removeItem("auth_token3");
         localStorage.removeItem("user_data");
@@ -150,9 +159,10 @@ const fetchOrderDetails = async (
       throw new Error("UNAUTHORIZED");
     }
 
+    if (!response.ok) return null;
     const data = await response.json();
 
-    if (data.result === true || data.data || data.data.order) {
+    if (data.result === true && data.data?.order) {
       return transformOrderDetails(data.data.order, locale);
     }
     return null;
@@ -509,6 +519,7 @@ export default function OrderDetailsPage() {
   const orderId = params.id as string;
 
   const [order, setOrder] = useState<OrderDetails | null>(null);
+  const [isGuest, setIsGuest] = useState(false);
   const [loading, setLoading] = useState(true);
   const [orderNotes, setOrderNotes] = useState("");
   const [copied, setCopied] = useState(false);
@@ -528,7 +539,9 @@ export default function OrderDetailsPage() {
 
   useEffect(() => {
     const token = getToken();
-    if (!token) {
+    setIsGuest(!token);
+    const guestToken = sessionStorage.getItem(`guest_order_token:${orderId}`) || getGuestToken();
+    if (!token && !guestToken) {
       toast.error(t("orders.pleaseLogin"), {
         duration: 3000,
         position: "top-center",
@@ -748,10 +761,10 @@ export default function OrderDetailsPage() {
           </h2>
           <p className="text-gray-500 mb-4">{t("orders.orderNotFoundDesc")}</p>
           <Link
-            href="/account/orders"
+            href={isGuest ? "/" : "/account/orders"}
             className="inline-block bg-secondary text-white px-6 py-2 rounded-[8px] hover:bg-secondary transition"
           >
-            {t("orders.backToOrders")}
+            {t(isGuest ? "checkout.backToHome" : "orders.backToOrders")}
           </Link>
         </div>
       </div>
@@ -810,16 +823,21 @@ export default function OrderDetailsPage() {
 
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-gray-500 mb-4 md:mb-5">
-            <Link href="/account" className="hover:text-secondary transition">
-              {t("account.myAccount")}
-            </Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link
-              href="/account/orders"
-              className="hover:text-secondary transition"
-            >
-              {t("orders.title")}
-            </Link>
+            {isGuest ? (
+              <Link href="/" className="hover:text-secondary transition">
+                {t("checkout.backToHome")}
+              </Link>
+            ) : (
+              <>
+                <Link href="/account" className="hover:text-secondary transition">
+                  {t("account.myAccount")}
+                </Link>
+                <ChevronRight className="w-4 h-4" />
+                <Link href="/account/orders" className="hover:text-secondary transition">
+                  {t("orders.title")}
+                </Link>
+              </>
+            )}
             <ChevronRight className="w-4 h-4" />
             <span className="text-secondary font-medium">
               {t("orders.orderDetails")}
@@ -989,7 +1007,7 @@ export default function OrderDetailsPage() {
                           </div>
 
                           {/* ✅ زر تقييم المنتج - يظهر فقط إذا كان الطلب مسلم */}
-                          {order.status === "delivered" &&
+                          {!isGuest && order.status === "delivered" &&
                             !isRefunded &&
                             !isReturnPending &&
                             !isReturnRejected &&
@@ -1143,6 +1161,14 @@ export default function OrderDetailsPage() {
                     </p>
                   </div>
                 )}
+                {!order.address && order.additional_data?.street && (
+                  <div className="flex items-center gap-2 border rounded-[8px] px-2 py-3 mt-3">
+                    <FaLocationDot className="text-gray-500 flex-shrink-0" />
+                    <p className="font-medium text-gray-400 text-sm">
+                      {[order.additional_data.street, order.additional_data.building, order.additional_data.floor, order.additional_data.apartment].filter(Boolean).join("، ")}
+                    </p>
+                  </div>
+                )}
               </div>
 
               <br />
@@ -1187,7 +1213,7 @@ export default function OrderDetailsPage() {
                 </div>
 
                 {/* ✅ زر إعادة محاولة الدفع - يظهر فقط إذا كان الطلب غير مدفوع وطريقة الدفع بطاقة */}
-                {showRetryButton && (
+                {!isGuest && showRetryButton && (
                   <button
                     onClick={handleRetryPayment}
                     disabled={isRetryingPayment}
@@ -1225,7 +1251,7 @@ export default function OrderDetailsPage() {
               </div>
 
               <div className="flex gap-3 mt-3 md:mt-6 mx-2">
-                {!isRefunded &&
+                {!isGuest && !isRefunded &&
                   !isReturnPending &&
                   !isReturnRejected &&
                   order.status === "delivered" && (
@@ -1237,7 +1263,7 @@ export default function OrderDetailsPage() {
                     </button>
                   )}
 
-                {!isRefunded &&
+                {!isGuest && !isRefunded &&
                   !isReturnPending &&
                   !isReturnRejected &&
                   order.status === "ordered" && (
